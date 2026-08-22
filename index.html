@@ -3,21 +3,38 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Focus Beast – Pomodoro Timer</title>
-<meta name="description" content="Focus Beast is a Pomodoro focus timer with streaks, XP, and a companion beast that grows with your focus habit.">
+
+<title>Focus Beast – Gamified Focus & Pomodoro App</title>
+
+<meta
+  name="description"
+  content="Focus Beast is a gamified focus app that helps you beat distractions, build streaks, earn XP and Footballs, unlock achievements, and customize your Beast."
+>
+
+<meta name="theme-color" content="#0d0d0d">
+
 <style>
   :root {
     --bg: #0d0d0d;
     --surface: #161616;
+    --surface-soft: #1b1b1b;
     --border: #252525;
-    --orange: #FF8C00;
+    --orange: #ff8c00;
     --orange-dim: #cc7000;
     --text: #e8e8e8;
     --muted: #888;
-    --body-font: 'Segoe UI', system-ui, -apple-system, sans-serif;
+    --body-font: 'Segoe UI', system-ui, -apple-system, BlinkMacSystemFont, sans-serif;
   }
 
-  * { box-sizing: border-box; margin: 0; padding: 0; }
+  * {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+  }
+
+  html {
+    scroll-behavior: smooth;
+  }
 
   body {
     background: var(--bg);
@@ -28,10 +45,30 @@
     min-height: 100vh;
   }
 
+  a {
+    color: var(--orange);
+    text-decoration: none;
+  }
+
+  a:hover {
+    text-decoration: underline;
+  }
+
   header {
-    background: var(--surface);
+    background: rgba(22, 22, 22, 0.96);
     border-bottom: 1px solid var(--border);
-    padding: 28px 24px;
+    padding: 22px 24px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 16px;
+    position: sticky;
+    top: 0;
+    z-index: 100;
+    backdrop-filter: blur(12px);
+  }
+
+  .header-left {
     display: flex;
     align-items: center;
     gap: 16px;
@@ -56,40 +93,105 @@
     color: var(--text);
   }
 
-  .brand span { color: var(--orange); }
+  .brand span {
+    color: var(--orange);
+  }
+
+  nav {
+    display: flex;
+    align-items: center;
+    gap: 20px;
+  }
+
+  nav a {
+    color: #bdbdbd;
+    font-size: 14px;
+  }
+
+  nav a:hover {
+    color: var(--orange);
+    text-decoration: none;
+  }
 
   main {
-    max-width: 760px;
+    max-width: 900px;
     margin: 0 auto;
-    padding: 56px 24px 80px;
+    padding: 64px 24px 90px;
   }
 
-  .doc-header {
-    margin-bottom: 48px;
-    padding-bottom: 32px;
+  .hero {
+    padding: 20px 0 56px;
     border-bottom: 1px solid var(--border);
+    margin-bottom: 56px;
   }
 
-  .doc-header h1 {
-    font-size: 34px;
+  .hero h1 {
+    font-size: 48px;
+    line-height: 1.1;
     font-weight: 800;
-    letter-spacing: -0.5px;
-    color: var(--text);
-    margin-bottom: 12px;
+    letter-spacing: -1.2px;
+    margin-bottom: 18px;
   }
 
-  .doc-header h1 span { color: var(--orange); }
+  .hero h1 span {
+    color: var(--orange);
+  }
 
-  .doc-header .tagline {
+  .hero p {
+    max-width: 720px;
     color: #c8c8c8;
-    font-size: 15px;
-    margin-bottom: 20px;
+    font-size: 18px;
+    line-height: 1.7;
+    margin-bottom: 28px;
+  }
+
+  .hero-buttons {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 12px;
+  }
+
+  .button {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    min-height: 46px;
+    padding: 0 20px;
+    border-radius: 8px;
+    font-size: 14px;
+    font-weight: 700;
+    transition: 0.2s ease;
+  }
+
+  .button-primary {
+    background: var(--orange);
+    color: #111;
+  }
+
+  .button-primary:hover {
+    background: #ff9d24;
+    color: #111;
+    text-decoration: none;
+    transform: translateY(-1px);
+  }
+
+  .button-secondary {
+    border: 1px solid var(--border);
+    background: var(--surface);
+    color: #d8d8d8;
+  }
+
+  .button-secondary:hover {
+    border-color: var(--orange-dim);
+    color: var(--orange);
+    text-decoration: none;
   }
 
   .meta {
     display: flex;
-    gap: 24px;
+    gap: 18px;
     flex-wrap: wrap;
+    margin-top: 22px;
   }
 
   .meta-item {
@@ -97,7 +199,7 @@
     color: var(--muted);
     display: flex;
     align-items: center;
-    gap: 6px;
+    gap: 7px;
   }
 
   .meta-item::before {
@@ -111,7 +213,8 @@
   }
 
   section {
-    margin-bottom: 40px;
+    margin-bottom: 56px;
+    scroll-margin-top: 100px;
   }
 
   h2 {
@@ -120,27 +223,62 @@
     letter-spacing: 2px;
     text-transform: uppercase;
     color: var(--orange);
-    margin-bottom: 14px;
+    margin-bottom: 16px;
     padding-left: 12px;
     border-left: 3px solid var(--orange);
   }
 
+  h3 {
+    font-size: 24px;
+    line-height: 1.3;
+    color: var(--text);
+    margin-bottom: 12px;
+  }
+
   p {
     color: #c8c8c8;
-    margin-bottom: 14px;
+    margin-bottom: 16px;
     font-size: 15px;
+  }
+
+  .feature-grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 14px;
+  }
+
+  .feature-card {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    padding: 20px;
+  }
+
+  .feature-icon {
+    font-size: 25px;
+    margin-bottom: 10px;
+  }
+
+  .feature-card h3 {
+    font-size: 18px;
+    margin-bottom: 8px;
+  }
+
+  .feature-card p {
+    margin-bottom: 0;
+    font-size: 14px;
   }
 
   ul {
     padding-left: 0;
     list-style: none;
-    margin-bottom: 14px;
+    margin-bottom: 16px;
   }
 
   ul li {
     color: #c8c8c8;
     font-size: 15px;
-    padding: 5px 0 5px 20px;
+    padding: 5px 0 5px 22px;
     position: relative;
   }
 
@@ -153,171 +291,686 @@
     top: 6px;
   }
 
-  .plan-table {
-    width: 100%;
-    border-collapse: collapse;
-    margin-bottom: 16px;
-    font-size: 14px;
-  }
-
-  .plan-table th {
-    text-align: left;
-    padding: 10px 14px;
-    background: var(--surface);
-    color: var(--orange);
-    font-weight: 600;
-    font-size: 12px;
-    letter-spacing: 1px;
-    text-transform: uppercase;
-    border: 1px solid var(--border);
-  }
-
-  .plan-table td {
-    padding: 10px 14px;
-    border: 1px solid var(--border);
-    color: #c8c8c8;
-    vertical-align: top;
-  }
-
-  .plan-table tr:nth-child(even) td {
-    background: rgba(255,255,255,0.02);
-  }
-
   .highlight-box {
     background: var(--surface);
     border: 1px solid var(--border);
     border-left: 3px solid var(--orange);
-    border-radius: 6px;
+    border-radius: 8px;
     padding: 18px 20px;
-    margin-bottom: 16px;
+    margin: 18px 0;
     font-size: 15px;
     color: #c8c8c8;
   }
 
-  a {
-    color: var(--orange);
-    text-decoration: none;
+  .highlight-box strong {
+    color: var(--text);
   }
 
-  a:hover { text-decoration: underline; }
+  .steps {
+    display: grid;
+    gap: 12px;
+  }
+
+  .step {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    padding: 18px 20px;
+  }
+
+  .step-number {
+    color: var(--orange);
+    font-size: 13px;
+    font-weight: 800;
+    letter-spacing: 1px;
+    text-transform: uppercase;
+    margin-bottom: 5px;
+  }
+
+  .step h3 {
+    font-size: 17px;
+    margin-bottom: 6px;
+  }
+
+  .step p {
+    margin: 0;
+    font-size: 14px;
+  }
+
+  .cosmetic-grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 14px;
+  }
+
+  .cosmetic-card {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    padding: 18px 20px;
+  }
+
+  .cosmetic-card h3 {
+    font-size: 18px;
+    margin-bottom: 8px;
+  }
+
+  .cosmetic-card p {
+    margin-bottom: 8px;
+    font-size: 14px;
+  }
+
+  .premium-box {
+    background: linear-gradient(
+      145deg,
+      rgba(255, 140, 0, 0.09),
+      rgba(255, 140, 0, 0.02)
+    );
+    border: 1px solid rgba(255, 140, 0, 0.25);
+    border-radius: 10px;
+    padding: 24px;
+  }
+
+  .premium-box ul {
+    margin-bottom: 8px;
+  }
+
+  .billing-note {
+    color: var(--muted);
+    font-size: 13px;
+    margin-top: 14px;
+  }
+
+  .legal-grid {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 12px;
+  }
+
+  .legal-card {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    padding: 18px;
+  }
+
+  .legal-card h3 {
+    font-size: 16px;
+    margin-bottom: 6px;
+  }
+
+  .legal-card p {
+    font-size: 13px;
+    margin: 0;
+  }
 
   footer {
     background: var(--surface);
     border-top: 1px solid var(--border);
-    padding: 32px 24px;
+    padding: 36px 24px;
     text-align: center;
   }
 
   footer p {
     color: var(--muted);
     font-size: 13px;
-    margin: 0;
+    margin: 5px 0;
   }
 
-  footer a { color: var(--orange); }
+  footer .footer-brand {
+    color: var(--text);
+    font-weight: 700;
+  }
 
-  @media (max-width: 600px) {
-    main { padding: 36px 16px 60px; }
-    .doc-header h1 { font-size: 26px; }
-    .plan-table { font-size: 13px; }
-    .plan-table th, .plan-table td { padding: 8px 10px; }
+  footer .footer-brand span {
+    color: var(--orange);
+  }
+
+  .small-note {
+    color: var(--muted);
+    font-size: 13px;
+  }
+
+  @media (max-width: 720px) {
+    header {
+      padding: 18px 16px;
+    }
+
+    nav {
+      display: none;
+    }
+
+    main {
+      padding: 44px 16px 65px;
+    }
+
+    .hero {
+      padding-top: 8px;
+    }
+
+    .hero h1 {
+      font-size: 36px;
+    }
+
+    .hero p {
+      font-size: 16px;
+    }
+
+    .feature-grid,
+    .cosmetic-grid,
+    .legal-grid {
+      grid-template-columns: 1fr;
+    }
+  }
+
+  @media (max-width: 480px) {
+    .hero h1 {
+      font-size: 32px;
+    }
+
+    .hero-buttons {
+      flex-direction: column;
+    }
+
+    .button {
+      width: 100%;
+    }
+
+    .meta {
+      flex-direction: column;
+      gap: 8px;
+    }
   }
 </style>
 </head>
+
 <body>
 
 <header>
-  <div class="logo-mark">🔥</div>
-  <div class="brand">Focus <span>Beast</span></div>
+  <div class="header-left">
+    <div class="logo-mark">🦁</div>
+    <div class="brand">Focus <span>Beast</span></div>
+  </div>
+
+  <nav>
+    <a href="#features">Features</a>
+    <a href="#progress">Progress</a>
+    <a href="#cosmetics">Cosmetics</a>
+    <a href="#premium">Premium</a>
+    <a href="#contact">Contact</a>
+  </nav>
 </header>
 
 <main>
-  <div class="doc-header">
-    <h1>Focus <span>Beast</span></h1>
-    <p class="tagline">A Pomodoro focus timer with streaks, XP, and a companion beast that keeps you company through every session.</p>
+
+  <!-- HERO -->
+  <section class="hero">
+    <h1>
+      Beat Distractions.<br>
+      Build <span>Focus.</span>
+    </h1>
+
+    <p>
+      Focus Beast is a gamified focus app that turns focused time into visible
+      progress. Start a focus session, reduce distractions, build your streak,
+      earn Footballs, unlock achievements, and grow your Beast.
+    </p>
+
+    <div class="hero-buttons">
+      <a
+        class="button button-primary"
+        href="https://play.google.com/store"
+        target="_blank"
+        rel="noopener noreferrer"
+      >
+        Get Focus Beast
+      </a>
+
+      <a class="button button-secondary" href="#features">
+        Explore Features
+      </a>
+    </div>
+
     <div class="meta">
       <div class="meta-item">Developer: Ani Studios</div>
-      <div class="meta-item">App: Focus Beast (com.focusbeast.app)</div>
-      <div class="meta-item">Last updated: July 2026</div>
+      <div class="meta-item">Android App</div>
+      <div class="meta-item">No Advertisements</div>
     </div>
-  </div>
+  </section>
 
+
+  <!-- WHY FOCUS BEAST -->
   <section>
-    <h2>Overview</h2>
-    <p>Focus Beast turns the Pomodoro technique into a habit worth keeping. Start a timer, stay off distracting apps, and watch your streak, XP, and companion beast grow alongside your focus.</p>
+    <h2>Why Focus Beast</h2>
+
+    <h3>Focus is easier when progress feels real.</h3>
+
+    <p>
+      Most productivity apps give you a timer and leave you alone.
+      Focus Beast makes the time you spend focusing feel meaningful.
+    </p>
+
+    <p>
+      Start a focus session, reduce distractions, complete your work,
+      earn progression, and build a record of consistency with your
+      personal Beast.
+    </p>
+
     <div class="highlight-box">
-      No ads. No clutter. Just a timer, a streak, and a beast that's with you for every session.
+      <strong>No advertisements. No unnecessary clutter.</strong><br>
+      Just a focused experience built around helping you build consistency.
     </div>
   </section>
 
-  <section>
-    <h2>Free Features</h2>
-    <ul>
-      <li>Pomodoro Focus Timer</li>
-      <li>Background timer — keeps running even with the screen off</li>
-      <li>Daily Streaks to track your consistency</li>
-      <li>XP System that rewards every completed session</li>
-      <li>Beast Companion that stays with you as you focus</li>
-      <li>Dark UI, built for long focus sessions</li>
-      <li>Zero Ads</li>
-    </ul>
+
+  <!-- FEATURES -->
+  <section id="features">
+    <h2>Everything You Need to Focus</h2>
+
+    <div class="feature-grid">
+
+      <div class="feature-card">
+        <div class="feature-icon">⏱</div>
+        <h3>Focus Timer</h3>
+        <p>
+          Use a simple Pomodoro-style focus experience with standard
+          and supported custom focus durations and configurable breaks.
+        </p>
+      </div>
+
+      <div class="feature-card">
+        <div class="feature-icon">🚫</div>
+        <h3>App Blocking</h3>
+        <p>
+          Reduce access to distracting apps while you're in an active
+          focus session.
+        </p>
+      </div>
+
+      <div class="feature-card">
+        <div class="feature-icon">🔥</div>
+        <h3>Streaks</h3>
+        <p>
+          Build your current streak by consistently completing focus
+          sessions and track your best progress.
+        </p>
+      </div>
+
+      <div class="feature-card">
+        <div class="feature-icon">⚡</div>
+        <h3>XP & Progression</h3>
+        <p>
+          Complete focus sessions, earn XP, advance your level,
+          and see your focused time become visible progress.
+        </p>
+      </div>
+
+      <div class="feature-card">
+        <div class="feature-icon">🏆</div>
+        <h3>Achievements</h3>
+        <p>
+          Unlock achievements as you reach meaningful milestones
+          and build a record of what you have accomplished.
+        </p>
+      </div>
+
+      <div class="feature-card">
+        <div class="feature-icon">🦁</div>
+        <h3>Beast Companion</h3>
+        <p>
+          Your personal Beast is the emotional heart of Focus Beast.
+          Name it, progress with it, and customize it.
+        </p>
+      </div>
+
+    </div>
   </section>
 
-  <section>
-    <h2>Premium Features</h2>
+
+  <!-- FOOTBALLS / PROGRESS -->
+  <section id="progress">
+    <h2>Progress & Rewards</h2>
+
+    <h3>Focused time becomes visible progress.</h3>
+
+    <p>
+      Focus Beast connects your focus sessions to a simple progression
+      system designed to make consistency more rewarding.
+    </p>
+
     <ul>
-      <li>App Blocking — keep distracting apps out of reach during a session</li>
-      <li>Unlimited Hardcore Mode sessions</li>
-      <li>2× XP rewards on every session</li>
+      <li>Earn XP from completed focus sessions.</li>
+      <li>Build and maintain daily streaks.</li>
+      <li>Unlock achievements as you reach milestones.</li>
+      <li>Earn Football rewards from completed focus time.</li>
+      <li>Use Footballs to unlock selected Beast cosmetics.</li>
     </ul>
+
+    <div class="highlight-box">
+      <strong>Footballs are Focus Beast's primary in-app reward currency.</strong><br>
+      They have no cash value and cannot be exchanged for real-world money.
+    </div>
   </section>
 
+
+  <!-- BEAST -->
   <section>
     <h2>Your Beast Companion</h2>
-    <p>The Beast is a companion, not a competition. It has no HP, no death, and no evolution — it simply stays with you. You can give it a name and it's yours for as long as you keep focusing.</p>
+
+    <h3>Your focus has a companion.</h3>
+
+    <p>
+      Meet your personal Focus Beast.
+    </p>
+
+    <p>
+      Name it. Progress with it. Customize it.
+    </p>
+
+    <p>
+      Your Beast stays with you as you build your focus habit and
+      turns an ordinary timer into a more personal experience.
+    </p>
   </section>
 
-  <section>
-    <h2>Subscriptions</h2>
-    <table class="plan-table">
-      <thead>
-        <tr>
-          <th>Plan</th>
-          <th>Price</th>
-        </tr>
-      </thead>
-      <tbody>
-        <tr>
-          <td>Weekly</td>
-          <td>₹29</td>
-        </tr>
-        <tr>
-          <td>Monthly</td>
-          <td>₹69</td>
-        </tr>
-        <tr>
-          <td>Yearly</td>
-          <td>₹399</td>
-        </tr>
-      </tbody>
-    </table>
-    <p>All subscriptions are processed through Google Play Billing and unlock Premium features across the app.</p>
+
+  <!-- COSMETICS -->
+  <section id="cosmetics">
+    <h2>Customize Your Beast</h2>
+
+    <h3>Make your Beast yours.</h3>
+
+    <p>
+      Customize your Beast with jerseys and footballs.
+      Some cosmetics can be unlocked using Footballs earned through
+      focus sessions, while premium cosmetics can be purchased
+      directly through Google Play.
+    </p>
+
+    <div class="cosmetic-grid">
+
+      <div class="cosmetic-card">
+        <h3>Jerseys</h3>
+        <p>Available cosmetic jerseys include:</p>
+        <ul>
+          <li>Rookie Jersey</li>
+          <li>Academy Jersey</li>
+          <li>Elite Jersey</li>
+          <li>Champion Jersey</li>
+          <li>Legend Jersey</li>
+        </ul>
+      </div>
+
+      <div class="cosmetic-card">
+        <h3>Footballs</h3>
+        <p>Available cosmetic footballs include:</p>
+        <ul>
+          <li>Default Ball</li>
+          <li>Match Ball</li>
+          <li>Pro Ball</li>
+          <li>Champion Ball</li>
+          <li>Golden Ball</li>
+        </ul>
+      </div>
+
+    </div>
+
+    <p class="small-note">
+      Cosmetic availability and pricing may change over time.
+      Premium cosmetics are separate one-time digital purchases and
+      do not automatically renew.
+    </p>
   </section>
 
+
+  <!-- HOW IT WORKS -->
   <section>
-    <h2>Contact</h2>
-    <p>Have a question, a bug to report, or feedback on Focus Beast? We'd love to hear from you.</p>
+    <h2>How Focus Beast Works</h2>
+
+    <div class="steps">
+
+      <div class="step">
+        <div class="step-number">Step 01</div>
+        <h3>Start</h3>
+        <p>
+          Choose your focus session and begin.
+        </p>
+      </div>
+
+      <div class="step">
+        <div class="step-number">Step 02</div>
+        <h3>Focus</h3>
+        <p>
+          Stay with your task while Focus Beast helps reduce distractions.
+        </p>
+      </div>
+
+      <div class="step">
+        <div class="step-number">Step 03</div>
+        <h3>Complete</h3>
+        <p>
+          Finish your focus session and receive your progression rewards.
+        </p>
+      </div>
+
+      <div class="step">
+        <div class="step-number">Step 04</div>
+        <h3>Progress</h3>
+        <p>
+          Earn XP, build your streak, unlock achievements, and earn Footballs.
+        </p>
+      </div>
+
+      <div class="step">
+        <div class="step-number">Step 05</div>
+        <h3>Customize</h3>
+        <p>
+          Use Footballs or purchase premium cosmetics to customize your Beast.
+        </p>
+      </div>
+
+      <div class="step">
+        <div class="step-number">Step 06</div>
+        <h3>Repeat</h3>
+        <p>
+          Come back and build consistency one focus session at a time.
+        </p>
+      </div>
+
+    </div>
+  </section>
+
+
+  <!-- PREMIUM -->
+  <section id="premium">
+    <h2>Focus Beast Pro</h2>
+
+    <div class="premium-box">
+      <h3>Go further with Pro.</h3>
+
+      <p>
+        Focus Beast Pro unlocks additional tools designed for users
+        who want stronger focus and distraction control.
+      </p>
+
+      <ul>
+        <li>Custom focus durations</li>
+        <li>App Blocking</li>
+        <li>Hardcore Mode</li>
+        <li>Additional advanced focus features</li>
+        <li>Future Pro features introduced by Focus Beast</li>
+      </ul>
+
+      <p class="billing-note">
+        Focus Beast Pro may be available as weekly, monthly, and yearly
+        subscriptions. Prices, introductory offers, currency, taxes,
+        and availability are displayed through Google Play and may
+        vary by country or region.
+      </p>
+    </div>
+  </section>
+
+
+  <!-- BILLING -->
+  <section>
+    <h2>Honest Billing</h2>
+
+    <h3>Simple and transparent.</h3>
+
+    <p>
+      Focus Beast uses Google Play Billing for digital purchases.
+    </p>
+
+    <ul>
+      <li>Premium subscriptions renew according to their Google Play terms unless cancelled.</li>
+      <li>Premium cosmetics are one-time digital purchases.</li>
+      <li>Premium cosmetics do not automatically renew.</li>
+      <li>Pricing and currency are determined by Google Play for your region.</li>
+      <li>Purchase and refund handling is subject to Google Play policies and applicable law.</li>
+    </ul>
+
     <div class="highlight-box">
-      <strong>Ani Studios — Focus Beast</strong><br>
-      Email: <a href="mailto:focusbeast.app@gmail.com">focusbeast.app@gmail.com</a><br>
-      App: Focus Beast (com.focusbeast.app)
+      Need help with a purchase?
+      <a href="mailto:focusbeast.app@gmail.com">
+        Contact Focus Beast Support
+      </a>.
+    </div>
+  </section>
+
+
+  <!-- NO ADS -->
+  <section>
+    <h2>No Advertisements</h2>
+
+    <h3>Your focus deserves better.</h3>
+
+    <p>
+      Focus Beast does not display advertising inside the app.
+    </p>
+
+    <p>
+      No ad banners. No advertising interruptions during your
+      focus sessions.
+    </p>
+  </section>
+
+
+  <!-- PRIVACY -->
+  <section>
+    <h2>Your Privacy Matters</h2>
+
+    <h3>Your focus is yours.</h3>
+
+    <p>
+      Focus Beast is designed with privacy in mind.
+    </p>
+
+    <ul>
+      <li>No advertising.</li>
+      <li>Secure account authentication.</li>
+      <li>Google Play Billing for purchases.</li>
+      <li>Cloud synchronization for supported progress.</li>
+      <li>Clear privacy practices.</li>
+      <li>Account deletion available.</li>
+    </ul>
+
+    <div class="highlight-box">
+      <strong>
+        Focus Beast does not sell your personal information
+        for advertising.
+      </strong>
+    </div>
+  </section>
+
+
+  <!-- CONTACT -->
+  <section id="contact">
+    <h2>Contact</h2>
+
+    <p>
+      Have a question, found a bug, or want to send feedback?
+      Contact Focus Beast Support.
+    </p>
+
+    <div class="highlight-box">
+      <strong>Ani Studios — Focus Beast</strong><br><br>
+
+      Email:
+      <a href="mailto:focusbeast.app@gmail.com">
+        focusbeast.app@gmail.com
+      </a>
+      <br>
+
+      Application: Focus Beast
+      <br>
+
+      Package: com.focusbeast.app
+    </div>
+  </section>
+
+
+  <!-- LEGAL -->
+  <section>
+    <h2>Legal</h2>
+
+    <div class="legal-grid">
+
+      <div class="legal-card">
+        <h3>Privacy Policy</h3>
+        <p>
+          How Focus Beast collects, uses, stores, and protects information.
+        </p>
+      </div>
+
+      <div class="legal-card">
+        <h3>Terms of Service</h3>
+        <p>
+          The rules and conditions that apply when using Focus Beast.
+        </p>
+      </div>
+
+      <div class="legal-card">
+        <h3>Refund Policy</h3>
+        <p>
+          Information about subscriptions, cosmetic purchases,
+          cancellations, and refunds.
+        </p>
+      </div>
+
+    </div>
+
+    <div class="highlight-box" style="margin-top: 14px;">
+      For privacy requests, account deletion, purchase problems,
+      or other support questions, email
+      <a href="mailto:focusbeast.app@gmail.com">
+        focusbeast.app@gmail.com
+      </a>.
     </div>
   </section>
 
 </main>
 
+
 <footer>
-  <p>© 2026 Ani Studios. All rights reserved. &nbsp;·&nbsp; <a href="mailto:focusbeast.app@gmail.com">focusbeast.app@gmail.com</a></p>
+  <p class="footer-brand">
+    Focus <span>Beast</span>
+  </p>
+
+  <p>
+    Beat distractions. Build focus. One session at a time.
+  </p>
+
+  <p>
+    Built by Ani Studios.
+  </p>
+
+  <p>
+    <a href="mailto:focusbeast.app@gmail.com">
+      focusbeast.app@gmail.com
+    </a>
+    &nbsp;·&nbsp;
+    © 2026 Ani Studios. All rights reserved.
+  </p>
 </footer>
 
 </body>
